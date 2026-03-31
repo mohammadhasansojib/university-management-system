@@ -7,14 +7,12 @@ datasource db {
   provider = "postgresql"
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model admins {
   id     Int   @id @default(autoincrement())
   userid Int
   users  users @relation(fields: [userid], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_userid")
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model courses {
   id           Int           @id @default(autoincrement())
   coursecode   String        @unique
@@ -26,7 +24,6 @@ model courses {
   result       result[]
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model departments {
   id       Int        @id @default(autoincrement())
   name     String
@@ -35,7 +32,6 @@ model departments {
   teachers teachers[]
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model enrollments {
   id        Int      @id @default(autoincrement())
   studentid Int
@@ -44,7 +40,6 @@ model enrollments {
   students  students @relation(fields: [studentid], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_studentid")
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model result {
   id        Int      @id @default(autoincrement())
   studentid Int
@@ -55,7 +50,6 @@ model result {
   students  students @relation(fields: [studentid], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_studentid")
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model students {
   id           Int           @id @default(autoincrement())
   studentid    String        @unique @db.VarChar(255)
@@ -68,7 +62,6 @@ model students {
   users        users         @relation(fields: [userid], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_userid")
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model teachers {
   id           Int         @id @default(autoincrement())
   teacherid    String      @unique @db.VarChar(255)
@@ -78,7 +71,6 @@ model teachers {
   users        users       @relation(fields: [userid], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_userid")
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model users {
   id        Int        @id @unique @default(autoincrement())
   name      String
