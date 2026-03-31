@@ -27,28 +27,62 @@ app.post("/api/auth/users", async (req: Request, res: Response) => {
     //     }
     // });
 
-    const student = await prisma.$transaction([
-        prisma.users.create({
+    // const student = await prisma.students.create({
+    //     data: {
+    //         studentid,
+    //         userid: user.id,
+    //         departmentid,
+    //         semester
+    //     }
+    // });
+
+    const [user, student] = await prisma.$transaction(async (tx) => {
+        const user = await tx.users.create({
             data: {
                 name,
                 email,
                 password,
                 role
             }
-        }),
-        prisma.students.create({
+        });
+
+        const student = await tx.students.create({
             data: {
                 studentid,
-                userid,
+                userid: user.id,
                 departmentid,
                 semester
             }
-        })
-    ])
+        });
+
+        return [user, student];
+    });
+
+    // const student = await prisma.$transaction([
+    //     prisma.users.create({
+    //         data: {
+    //             name,
+    //             email,
+    //             password,
+    //             role
+    //         }
+    //     }),
+    //     prisma.students.create({
+    //         data: {
+    //             studentid,
+    //             userid,
+    //             departmentid,
+    //             semester
+    //         }
+    //     })
+    // ])
 
     res.status(201).json({
         message: "registration successful",
-        data: student
+        data: {
+            user,
+            student
+        }
     })
 })
 
