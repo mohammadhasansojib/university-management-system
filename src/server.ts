@@ -2,7 +2,7 @@ import express from "express"
 import type { Request, Response } from "express"
 import dotenv from "dotenv"
 dotenv.config();
-import {prisma} from "../lib/prisma"
+import {prisma} from "./lib/prisma"
 import adminRouter from "./routes/admin.route"
 import studentRouter from "./routes/student.route"
 import teacherRouter from "./routes/teacher.route"
@@ -10,8 +10,11 @@ import departmentRouter from "./routes/department.route"
 import courseRouter from "./routes/course.route"
 import enrollmentRouter from "./routes/enrollment.route"
 import resultRouter from "./routes/result.route"
+import cors from "cors"
 
 const app = express();
+
+app.use(cors());
 
 app.use(express.json());
 app.use(express.urlencoded({extended: false}));
@@ -21,7 +24,6 @@ app.use("/api", adminRouter, studentRouter, teacherRouter, departmentRouter, cou
 app.get("/", (req: Request, res: Response) => {
     res.json({message: "hello world"});
 })
-
 
 app.post("/api/auth/users", async (req: Request, res: Response) => {
     const {name, email, password, role} = req.body;
@@ -45,7 +47,7 @@ app.post("/api/auth/users", async (req: Request, res: Response) => {
     //     }
     // });
 
-    const [user, student] = await prisma.$transaction(async (tx) => {
+    const [user, student] = await prisma.$transaction(async (tx: any) => {
         const user = await tx.users.create({
             data: {
                 name,
