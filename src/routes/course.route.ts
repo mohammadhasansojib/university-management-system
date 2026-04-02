@@ -1,10 +1,10 @@
-import express from "express"
-import Course from "../controllers/course.controller"
+import { Router } from "express";
+import courseController from "../controllers/course.controller";
 
-const route = express.Router();
+const router = Router();
 
-route.get("/auth/courses", Course.getAllCourse)
-route.get("/auth/courses/:id", Course.getCourse)
-route.post("/auth/courses", Course.createCourse)
+router.post("/auth/courses", courseController.createCourse);
+router.get("/auth/courses", courseController.getAllCourses);
+router.get("/auth/courses/:id", courseController.getCourseById);
 
-export default route;
+export default router;
