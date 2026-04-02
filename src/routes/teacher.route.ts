@@ -1,10 +1,10 @@
-import express from "express"
-import Teacher from "../controllers/teacher.controller"
+import { Router } from "express";
+import teacherController from "../controllers/teacher.controller";
 
-const route = express.Router();
+const router = Router();
 
-route.get("/auth/teachers", Teacher.getAllTeacher)
-route.get("/auth/teachers/:id", Teacher.getTeacher)
-route.post("/auth/teachers", Teacher.createTeacher)
+router.post("/auth/teachers", teacherController.registerTeacher);
+router.get("/auth/teachers", teacherController.getAllTeachers);
+router.get("/auth/teachers/:id", teacherController.getTeacherById);
 
-export default route;
+export default router;

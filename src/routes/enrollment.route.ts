@@ -1,10 +1,22 @@
-import express from "express"
-import Enrollment from "../controllers/enrollment.controller"
+import { Router } from "express";
+import enrollmentController from "../controllers/enrollment.controller";
 
-const route = express.Router();
+const router = Router();
 
-route.get("/auth/enrollments", Enrollment.getAllEnrollment)
-route.get("/auth/enrollments/:id", Enrollment.getEnrollment)
-route.post("/auth/enrollments", Enrollment.createEnrollment)
+router.post("/auth/enrollments", enrollmentController.createEnrollment);
 
-export default route;
+router.get("/auth/enrollments", enrollmentController.getAllEnrollments);
+
+router.get("/auth/enrollments/:id", enrollmentController.getEnrollmentById);
+
+router.get(
+  "/auth/enrollments/student/:studentid",
+  enrollmentController.getEnrollmentsByStudentId
+);
+
+router.get(
+  "/auth/enrollments/course/:coursecode",
+  enrollmentController.getEnrollmentsByCourseCode
+);
+
+export default router;

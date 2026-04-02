@@ -1,10 +1,10 @@
-import express from "express"
-import Department from "../controllers/department.controller"
+import { Router } from "express";
+import departmentController from "../controllers/department.controller";
 
-const route = express.Router();
+const router = Router();
 
-route.get("/auth/departments", Department.getAllDepartment)
-route.get("/auth/departments/:id", Department.getDepartment)
-route.post("/auth/departments", Department.createDepartment)
+router.post("/auth/departments", departmentController.createDepartment);
+router.get("/auth/departments", departmentController.getAllDepartments);
+router.get("/auth/departments/:id", departmentController.getDepartmentById);
 
-export default route;
+export default router;
