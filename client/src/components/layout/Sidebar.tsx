@@ -24,6 +24,22 @@ const navItems = [
     name: "Teacher",
     url: "/teachers"
   },
+  {
+    name: "Department",
+    url: "/departments"
+  },
+  {
+    name: "Course",
+    url: "/courses"
+  },
+  {
+    name: "Enrollment",
+    url: "/enrollments"
+  },
+  {
+    name: "Result",
+    url: "/results"
+  },
 ];
 
 const Sidebar: React.FC<SidebarProps> = ({ open }) => {
